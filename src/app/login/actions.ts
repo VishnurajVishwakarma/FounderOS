@@ -26,7 +26,7 @@ export async function login(formData: FormData) {
 }
 
 export async function signup(formData: FormData) {
-  const origin = headers().get('origin')
+  const origin = (await headers()).get('origin')
   const email = formData.get('email') as string
   const password = formData.get('password') as string
   const fullName = formData.get('full_name') as string
@@ -53,7 +53,7 @@ export async function signup(formData: FormData) {
 }
 
 export async function signInWithGoogle() {
-  const origin = headers().get('origin')
+  const origin = (await headers()).get('origin')
   const supabase = createClient()
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: 'google',

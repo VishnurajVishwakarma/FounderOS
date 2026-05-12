@@ -3,11 +3,12 @@ import { redirect } from 'next/navigation'
 import { createClient } from '@/utils/supabase/server'
 import { ArrowRight, Mail, Lock, User } from 'lucide-react'
 
-export default async function LoginPage({
-  searchParams,
-}: {
-  searchParams: { message: string; error: string }
-}) {
+export default async function LoginPage(
+  props: {
+    searchParams: Promise<{ message: string; error: string }>
+  }
+) {
+  const searchParams = await props.searchParams;
   const supabase = createClient()
   const { data } = await supabase.auth.getUser()
 
